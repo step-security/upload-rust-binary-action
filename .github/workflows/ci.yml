@@ -7,9 +7,6 @@ on:
   push:
     branches:
       - main
-      - dev
-  schedule:
-    - cron: '0 2 * * *'
   workflow_dispatch:
 
 env:
@@ -31,12 +28,13 @@ concurrency:
 
 jobs:
   tidy:
-    uses: taiki-e/github-actions/.github/workflows/tidy.yml@e6a1170cbd07eb898017958967912976fce18f2d # 2026.7.3
+    uses: taiki-e/github-actions/.github/workflows/tidy.yml@2026.8.8
     permissions:
       security-events: write # for github/codeql-action/*
 
   # TODO: test container
   test:
+    if: github.actor != 'dependabot[bot]'
     needs: tidy
     strategy:
       fail-fast: false
@@ -83,12 +81,12 @@ jobs:
     runs-on: ${{ matrix.os || 'ubuntu-24.04' }}
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
-      - uses: taiki-e/install-action@07b4745e0c39a41822af610387492e3e53aa222b # v2.83.4
+      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/install-action@v2
         with:
           tool: rust@stable
           fallback: none
-      - uses: taiki-e/setup-cross-toolchain-action@3d9770ce98eb7dbcf378563182a5e8031165f75b # v1.41.0
+      - uses: step-security/setup-cross-toolchain-action@release # replace post release
         with:
           target: ${{ matrix.target }}
           runner: none
@@ -149,6 +147,73 @@ jobs:
           OUTPUT_MD5: ${{ steps.upload-rust-binary-action.outputs.md5 }}
       - name: Check b2 output
         if: ${{ contains(matrix.checksums || 'b2,sha256,sha512,sha1,md5', 'b2') }}
+        run: |
+          printf 'outputs.b2 should not be empty\n'
+          test -n "${OUTPUT_B2}"
+        env:
+          OUTPUT_B2: ${{ steps.upload-rust-binary-action.outputs.b2 }}
+
+  test-dependabot:
+    if: github.actor == 'dependabot[bot]'
+    needs: tidy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: rust@stable
+          fallback: none
+      - run: cargo new --bin test-crate
+      - uses: ./
+        id: upload-rust-binary-action
+        with:
+          dry-run: true
+          bin: test-crate
+          workspace: 'false'
+          checksum: 'b2,sha256,sha512,sha1,md5'
+          tar: all
+          tar-xz: all
+          zip: all
+          manifest-path: test-crate/Cargo.toml
+          codesign: '-'
+          codesign-prefix: 'com.example.'
+          codesign-options: 'runtime'
+      - name: Check action outputs
+        run: |
+          printf 'outputs.archive should not be empty\n'
+          test -n "${OUTPUT_ARCHIVE}"
+
+          printf 'outputs.zip should be a file\n'
+          test -f "${OUTPUT_ZIP}"
+
+          printf 'outputs.tar should be a file\n'
+          test -f "${OUTPUT_TAR}"
+
+          printf 'outputs.tar-xz should be a file\n'
+          test -f "${OUTPUT_TAR_XZ}"
+
+          printf 'outputs.sha256 should be a file\n'
+          test -f "${OUTPUT_SHA256}"
+
+          printf 'outputs.sha512 should be a file\n'
+          test -f "${OUTPUT_SHA512}"
+
+          printf 'outputs.sha1 should be a file\n'
+          test -f "${OUTPUT_SHA1}"
+
+          printf 'outputs.md5 should be a file\n'
+          test -f "${OUTPUT_MD5}"
+        env:
+          OUTPUT_ARCHIVE: ${{ steps.upload-rust-binary-action.outputs.archive }}
+          OUTPUT_ZIP: ${{ steps.upload-rust-binary-action.outputs.zip }}
+          OUTPUT_TAR: ${{ steps.upload-rust-binary-action.outputs.tar }}
+          OUTPUT_TAR_XZ: ${{ steps.upload-rust-binary-action.outputs.tar-xz }}
+          OUTPUT_SHA256: ${{ steps.upload-rust-binary-action.outputs.sha256 }}
+          OUTPUT_SHA512: ${{ steps.upload-rust-binary-action.outputs.sha512 }}
+          OUTPUT_SHA1: ${{ steps.upload-rust-binary-action.outputs.sha1 }}
+          OUTPUT_MD5: ${{ steps.upload-rust-binary-action.outputs.md5 }}
+      - name: Check b2 output
         run: |
           printf 'outputs.b2 should not be empty\n'
           test -n "${OUTPUT_B2}"

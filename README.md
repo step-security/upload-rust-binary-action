@@ -19,12 +19,10 @@ GitHub Action for building and uploading Rust binary to GitHub Releases.
     - [setup-cross-toolchain-action](#setup-cross-toolchain-action)
     - [cargo-zigbuild](#cargo-zigbuild)
   - [Example workflow: Include additional files](#example-workflow-include-additional-files)
-  - [Other examples](#other-examples)
   - [Optimize Rust binary](#optimize-rust-binary)
 - [Supported events](#supported-events)
 - [Security](#security)
 - [Compatibility](#compatibility)
-- [Related Projects](#related-projects)
 - [License](#license)
 
 ## Usage
@@ -110,7 +108,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional) Path to changelog.
@@ -122,7 +120,7 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: step-security/upload-rust-binary-action@v1
         with:
           # (required) Binary names (non-extension portion of filename) to build and upload (whitespace or comma separated list).
@@ -173,7 +171,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional) Path to changelog.
@@ -194,7 +192,7 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: step-security/upload-rust-binary-action@v1
         with:
           # (required) Binary names (non-extension portion of filename) to build and upload (whitespace or comma separated list).
@@ -240,7 +238,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional) Path to changelog.
@@ -252,7 +250,7 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: step-security/upload-rust-binary-action@v1
         with:
           bin: ...
@@ -288,7 +286,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional) Path to changelog.
@@ -310,7 +308,7 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: step-security/upload-rust-binary-action@v1
         with:
           # (required) Binary names (non-extension portion of filename) to build and upload (whitespace or comma separated list).
@@ -355,7 +353,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional) Path to changelog.
@@ -381,7 +379,7 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: step-security/upload-rust-binary-action@v1
         with:
           # (required) Binary names (non-extension portion of filename) to build and upload (whitespace or comma separated list).
@@ -413,7 +411,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional) Path to changelog.
@@ -436,9 +434,9 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install cross-compilation tools
-        uses: taiki-e/setup-cross-toolchain-action@v1
+        uses: step-security/setup-cross-toolchain-action@v1
         with:
           target: ${{ matrix.target }}
           runner: none # Skip installation of cross-testing related tools because we only do cross-compilation.
@@ -475,7 +473,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional)
@@ -500,7 +498,7 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: step-security/upload-rust-binary-action@v1
         with:
           # (required)
@@ -532,7 +530,7 @@ jobs:
     permissions:
       contents: write # for taiki-e/create-gh-release-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (optional) Path to changelog.
@@ -544,7 +542,7 @@ jobs:
     permissions:
       contents: write # for step-security/upload-rust-binary-action
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: step-security/upload-rust-binary-action@v1
         with:
           # (required) Binary names (non-extension portion of filename) to build and upload (whitespace or comma separated list).
@@ -619,7 +617,7 @@ If you want upload additional file *separately*, you can use the `asset` option.
 upload-assets:
   runs-on: ubuntu-latest
   steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - uses: step-security/upload-rust-binary-action@v1
       with:
         # (required) Binary names (non-extension portion of filename) to build and upload (whitespace or comma separated list).
@@ -637,11 +635,6 @@ In the above example, the following 3 files will be uploaded:
 LICENSE
 README.md
 ```
-
-### Other examples
-
-- [cargo-hack](https://github.com/taiki-e/cargo-hack/blob/202e6e59d491c9202ce148c9ef423853267226db/.github/workflows/release.yml#L47-L84)
-- [tokio-console](https://github.com/tokio-rs/console/blob/9699300ec7901b71dce0d3555a7be2c86ec4e533/.github/workflows/release.yaml#L28-L43)
 
 ### Optimize Rust binary
 
@@ -747,22 +740,6 @@ To use this action in self-hosted runners or in containers, at least the followi
 - 7z (only Windows)
 
 Note that what this action installs for its setup (such as above tools) is considered an implementation detail if they are installed by this action's side, and there is no guarantee that they will be available in subsequent steps, because this action is not an action for installing those tools.
-
-## Related Projects
-
-- [create-gh-release-action]: GitHub Action for creating GitHub Releases based on changelog.
-- [setup-cross-toolchain-action]: GitHub Action for setup toolchains for cross compilation and cross testing for Rust.
-- [install-action]: GitHub Action for installing development tools.
-- [cache-cargo-install-action]: GitHub Action for `cargo install` with cache.
-- [checkout-action]: GitHub Action for checking out a repository. (Simplified actions/checkout alternative that does not depend on Node.js.)
-
-[cache-cargo-install-action]: https://github.com/taiki-e/cache-cargo-install-action
-[cargo-zigbuild]: https://github.com/rust-cross/cargo-zigbuild
-[checkout-action]: https://github.com/taiki-e/checkout-action
-[create-gh-release-action]: https://github.com/taiki-e/create-gh-release-action
-[cross]: https://github.com/cross-rs/cross
-[install-action]: https://github.com/taiki-e/install-action
-[setup-cross-toolchain-action]: https://github.com/taiki-e/setup-cross-toolchain-action
 
 ## License
 
