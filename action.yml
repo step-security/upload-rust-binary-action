@@ -115,7 +115,7 @@ inputs:
     required: false
   dry-run-intended:
     description: >
-      Suppress informational warnings for `dru-run` keeping the rest
+      Suppress informational warnings for `dry-run` keeping the rest
     required: false
     default: 'false'
   dry_run:

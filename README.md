@@ -3,7 +3,6 @@
 # upload-rust-binary-action
 
 [![release](https://img.shields.io/github/release/step-security/upload-rust-binary-action?style=flat-square&logo=github)](https://github.com/step-security/upload-rust-binary-action/releases/latest)
-[![github actions](https://img.shields.io/github/actions/workflow/status/step-security/upload-rust-binary-action/ci.yml?branch=main&style=flat-square&logo=github)](https://github.com/step-security/upload-rust-binary-action/actions)
 
 GitHub Action for building and uploading Rust binary to GitHub Releases.
 
@@ -743,9 +742,5 @@ Note that what this action installs for its setup (such as above tools) is consi
 
 ## License
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
-[MIT license](LICENSE-MIT) at your option.
+Licensed under [MIT license](LICENSE)
 
-Unless you explicitly state otherwise, any contribution intentionally submitted
-for inclusion in the work by you, as defined in the Apache-2.0 license, shall
-be dual licensed as above, without any additional terms or conditions.
