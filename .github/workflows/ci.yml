@@ -80,7 +80,7 @@ jobs:
         with:
           tool: rust@stable
           fallback: none
-      - uses: step-security/setup-cross-toolchain-action@release # replace post release
+      - uses: step-security/setup-cross-toolchain-action@main # main post release
         with:
           target: ${{ matrix.target }}
           runner: none
