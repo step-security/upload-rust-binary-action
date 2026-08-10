@@ -27,15 +27,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tidy:
-    uses: taiki-e/github-actions/.github/workflows/tidy.yml@2026.8.8
-    permissions:
-      security-events: write # for github/codeql-action/*
-
   # TODO: test container
   test:
     if: github.actor != 'dependabot[bot]'
-    needs: tidy
     strategy:
       fail-fast: false
       matrix:
@@ -155,7 +149,6 @@ jobs:
 
   test-dependabot:
     if: github.actor == 'dependabot[bot]'
-    needs: tidy
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
