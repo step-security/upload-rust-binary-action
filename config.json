@@ -1,0 +1,12 @@
+{
+  "$comment": "Managed automatically when syncing with upstream. Do not edit by hand.",
+  "schema_version": 1,
+  "onboarding_type": "copied",
+  "action_type": "composite",
+  "upstream": {
+    "repository": "taiki-e/upload-rust-binary-action",
+    "synced_tag": "v1.30.2",
+    "synced_commit": "f0d45ae91ee7b8ee928de7a9d04d893a08bcbec6",
+    "archived": false
+  }
+}
